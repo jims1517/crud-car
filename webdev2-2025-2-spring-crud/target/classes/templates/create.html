@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Car</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #000; /* Black background */
+            color: #fff;       /* White text */
+        }
+
+        form {
+            width: 50%;
+            margin: 20px auto;
+            background: #111; /* Dark form background */
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            margin-top: 5px;
+            background: #222; /* Dark input background */
+            color: #fff;
+            border: 1px solid #555;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #fff; /* White button */
+            color: #000;            /* Black text */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ccc; /* Light gray hover */
+        }
+    </style>
+</head>
+<body>
+<h1 style="text-align:center;">Add New Car</h1>
+<form th:action="@{/save}" th:object="${car}" method="post">
+    <label>Make:</label>
+    <input type="text" th:field="*{make}" required />
+
+    <label>Model:</label>
+    <input type="text" th:field="*{model}" required />
+
+    <label>Year:</label>
+    <input type="number" th:field="*{year}" required />
+
+    <label>Color:</label>
+    <input type="text" th:field="*{color}" />
+
+    <label>Body Type:</label>
+    <select th:field="*{bodyType}">
+        <option value="">-- Select Body Type --</option>
+        <option value="Sedan">Sedan</option>
+        <option value="SUV">SUV</option>
+        <option value="Hatchback">Hatchback</option>
+    </select>
+
+    <label>Engine Type:</label>
+    <select th:field="*{engineType}">
+        <option value="">-- Select Engine Type --</option>
+        <option value="Gasoline">Gasoline</option>
+        <option value="Diesel">Diesel</option>
+        <option value="Electric">Electric</option>
+        <option value="Hybrid">Hybrid</option>
+    </select>
+
+    <label>Transmission:</label>
+    <select th:field="*{transmission}">
+        <option value="">-- Select Transmission --</option>
+        <option value="Automatic">Automatic</option>
+        <option value="Manual">Manual</option>
+    </select>
+
+    <label>License Plate:</label>
+    <input type="text" th:field="*{licensePlate}" />
+
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>

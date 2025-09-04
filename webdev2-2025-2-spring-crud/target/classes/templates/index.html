@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Car List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #000; /* Black background */
+            color: #fff;       /* White text */
+        }
+
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: #111; /* Dark table background */
+            color: #fff;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #444; /* Darker border for contrast */
+            text-align: center;
+        }
+
+        th {
+            background-color: #000; /* Black header */
+            color: #fff;            /* White text */
+        }
+
+        a.button {
+            padding: 6px 10px;
+            background-color: #fff; /* White button */
+            color: #000;            /* Black text */
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+
+        a.button.delete {
+            background-color: #fff; /* Still white */
+            color: #000;            /* Black text */
+            border: 1px solid #f00; /* Optional red border for delete */
+        }
+
+        a.button:hover {
+            opacity: 0.8;
+        }
+
+        .top-bar {
+            text-align: center;
+            margin: 20px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+<h1 style="text-align:center;">Car List</h1>
+<div class="top-bar">
+    <a href="/create" class="button">Add New Car</a>
+</div>
+<table>
+    <thead>
+    <tr>
+        <th>Make</th><th>Model</th><th>Year</th><th>Color</th>
+        <th>Body Type</th><th>Engine Type</th><th>License Plate</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.make}"></td>
+        <td th:text="${car.model}"></td>
+        <td th:text="${car.year}"></td>
+        <td th:text="${car.color}"></td>
+        <td th:text="${car.bodyType}"></td>
+        <td th:text="${car.engineType}"></td>
+        <td th:text="${car.licensePlate}"></td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${car.id})}" class="button">Edit</a>
+            <a th:href="@{/delete/{id}(id=${car.id})}" class="button delete"
+               onclick="return confirm('Are you sure you want to delete this car?')">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
