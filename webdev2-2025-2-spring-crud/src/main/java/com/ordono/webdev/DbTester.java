@@ -14,17 +14,7 @@ public class DbTester implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Sample data with new fields
-        Car car = new Car();
-        car.setMake("Toyota");
-        car.setModel("Vios");
-        car.setYear(2017);
-        car.setColor("Grey");
-        car.setBodyType("Sedan");
-        car.setEngineType("1.5L I4");
-        car.setLicensePlate("ABC-1234");
-
-        carRepository.save(car);
+        // carRepository.save(new Car()); ← remove or comment this out
 
         carRepository.findAll().forEach(carRow -> {
             System.out.println(
@@ -37,4 +27,5 @@ public class DbTester implements CommandLineRunner {
             );
         });
     }
+
 }
